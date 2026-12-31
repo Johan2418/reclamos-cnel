@@ -1,0 +1,60 @@
+clasificacion_id,tipo,familia,clasificacion
+1,Comercial,Atención y medidores,Demora en atención a solicitudes
+2,Comercial,Atención y medidores,Fallas en el medidor
+3,Comercial,Atención y medidores,No le reconectan el servicio
+4,Comercial,Atención y medidores,Reclamos PEC
+5,Comercial,Atención y medidores,Reclamos para trabajo de campo
+6,Comercial,Atención y medidores,Servicio duplicado
+7,Comercial,Facturación,Cobro de cortes no realizados
+8,Comercial,Facturación,Duplicado de planilla
+9,Comercial,Facturación,Liquidación de infracciones
+10,Comercial,Facturación,Mala aplicación de tarifa
+11,Comercial,Facturación,No recibe la planilla/factura
+12,Comercial,Facturación,Pago no reflejado
+13,Comercial,Facturación,Reclamo por facturación
+14,Comercial,Facturación,Reclamos de recaudación
+15,Comercial,Otros,Sin clasificar
+16,Comercial,Redes y postes,Chispas en acometida/red/medidor
+17,Comercial,Sin servicio,Sin luz en sector/corto circuito
+18,Daño de equipos,Daño de equipos,Daño de equipos
+19,Técnico,Alumbrado público,Alumbrado público apagado en la noche
+20,Técnico,Alumbrado público,Alumbrado público encendido en el día
+21,Técnico,Alumbrado público,Alumbrado público intermitente
+22,Técnico,Alumbrado público,Fallo del alumbrado público
+23,Técnico,Alumbrado público,Luminaria apagada en la noche
+24,Técnico,Alumbrado público,Luminaria dañada
+25,Técnico,Alumbrado público,Luminaria prendida en el día
+26,Técnico,Atención y medidores,Fallas en el medidor
+27,Técnico,Atención y medidores,Reconexión del servicio
+28,Técnico,Atención y medidores,Revisión del medidor
+29,Técnico,Atención y medidores,Servicio duplicado
+30,Técnico,Facturación,Reclamo por facturación
+31,Técnico,Otros,Emergencias ECU 911/bomberos/policía
+32,Técnico,Otros,No programadas con servicio
+33,Técnico,Otros,Otros
+34,Técnico,Otros,Programadas
+35,Técnico,Otros,Servicio normal
+36,Técnico,Redes y postes,Acometida baja
+37,Técnico,Redes y postes,Acometida en el suelo
+38,Técnico,Redes y postes,Chispas en acometida/red/medidor
+39,Técnico,Redes y postes,Cortocircuito en la acometida/medidor
+40,Técnico,Redes y postes,Cortocircuito en la red
+41,Técnico,Redes y postes,Daño en redes subterráneas
+42,Técnico,Redes y postes,Fusibles quemados o automático actuado
+43,Técnico,Redes y postes,Línea baja
+44,Técnico,Redes y postes,Línea en el suelo
+45,Técnico,Redes y postes,Líneas rotas/arrancadas
+46,Técnico,Redes y postes,Poste chocado
+47,Técnico,Redes y postes,Poste desplomado o en mal estado
+48,Técnico,Redes y postes,Poste en mal estado
+49,Técnico,Redes y postes,Vegetación sobre líneas/podar árboles
+50,Técnico,Sin servicio,Falta de servicio
+51,Técnico,Sin servicio,No programadas sin servicio
+52,Técnico,Sin servicio,Sector sin servicio
+53,Técnico,Sin servicio,Sin luz en domicilio
+54,Técnico,Sin servicio,Sin luz en sector/corto circuito
+55,Técnico,Voltaje y fases,Alto voltaje
+56,Técnico,Voltaje y fases,Bajo voltaje
+57,Técnico,Voltaje y fases,Fluctuaciones de voltaje
+58,Técnico,Voltaje y fases,Servicio sin una fase
+59,Técnico,Voltaje y fases,Variación de voltaje

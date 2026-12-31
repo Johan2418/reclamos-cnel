@@ -1,0 +1,34 @@
+# Contexto del proyecto
+
+Proyecto de portafolio para LinkedIn de un estudiante universitario de 7mo semestre. Objetivo: predecir reclamos eléctricos de CNEL EP por unidad de negocio y mes. Responde en español.
+
+## Estado
+
+- Fase 0 (datos) y fase 1 (limpieza y PostgreSQL): terminadas.
+- Fase 2 (análisis): siguiente. Partir de `sql/03_consultas.sql`.
+- Fase 3 (predicción) y fase 4 (Streamlit, Power BI, README final y guion de video): pendientes.
+
+## Comandos
+
+- `python src/limpiar.py` regenera `datos/procesados` y `docs/informe_calidad.md`.
+- `python src/cargar.py` recrea el esquema `cnel` en PostgreSQL (lee `.env`).
+
+## Lo que hay que saber de los datos
+
+- Lee `docs/informe_calidad.md` antes de analizar.
+- Usa solo meses con `calidad = 'completo'` para entrenar y comparar.
+- Faltan 2023-01 a 2023-03 y 2026-01 a 2026-03. No los rellenes con cero.
+- Bolívar (hasta 2024-06) y Los Ríos (2024-04 a 2024-06) tienen registros incompletos: `v_mensual.calidad` ya los marca como parciales; si usas los CSV, cruza con `unidades_incompletas.csv`.
+- En 2026-04 cambió el sistema de registro: compara por `familia`, no por `clasificacion`, y trata el nivel posterior con cautela.
+- En 2024-01 Santa Elena pierde un 25 % de clientes y Guayaquil gana un 4 % (posible reasignación, sin confirmar). La tasa de Santa Elena puede estar inflada desde entonces.
+- `clientes.estimado = true` indica un valor interpolado.
+- Las coordenadas de `unidades` son aproximadas.
+
+## Reglas
+
+- Una fase a la vez; espera aprobación antes de pasar a la siguiente.
+- No inventes datos, enlaces ni resultados. Si algo no se puede verificar, dilo.
+- No modifiques `datos/originales`. No leas ni muestres el contenido de `.env`.
+- El modelo se evalúa con meses futuros respecto al entrenamiento, nunca con división al azar.
+- Referencias a superar: repetir el mes anterior y repetir el mismo mes del año anterior. Calcula ambas con los mismos meses que el modelo. Si el modelo no gana, dilo.
+- Explica el porqué de cada decisión y haz 2 preguntas de comprensión al final de cada fase.
