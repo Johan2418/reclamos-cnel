@@ -27,21 +27,25 @@ DIVERGENTE = LinearSegmentedColormap.from_list("div", ["#257de0", "#efefef", "#d
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov"]
 
 
-def consultar():
-    """Devuelve {nombre: DataFrame} con todos los bloques del archivo SQL."""
+def conectar():
+    """Conexión de solo lectura con los datos de .env."""
     load_dotenv(RAIZ / ".env")
-    texto = (RAIZ / "sql" / "04_analisis.sql").read_text(encoding="utf-8")
-    partes = re.split(r"^-- nombre: (\w+)\s*$", texto, flags=re.M)
-    datos = {}
     try:
-        conexion = psycopg.connect(
+        return psycopg.connect(
             host=os.getenv("PGHOST", "localhost"), port=os.getenv("PGPORT", "5432"),
             dbname=os.getenv("PGDATABASE", "reclamos_cnel"),
             user=os.getenv("PGUSER", "postgres"), password=os.getenv("PGPASSWORD"),
             options="-c default_transaction_read_only=on")
     except psycopg.OperationalError as e:
         sys.exit(f"No se pudo conectar a PostgreSQL. Revisa el archivo .env.\n{e}")
-    with conexion, conexion.cursor() as cur:
+
+
+def consultar():
+    """Devuelve {nombre: DataFrame} con todos los bloques del archivo SQL."""
+    texto = (RAIZ / "sql" / "04_analisis.sql").read_text(encoding="utf-8")
+    partes = re.split(r"^-- nombre: (\w+)\s*$", texto, flags=re.M)
+    datos = {}
+    with conectar() as conexion, conexion.cursor() as cur:
         cur.execute(partes[0])
         for nombre, sql in zip(partes[1::2], partes[2::2]):
             cur.execute(sql)

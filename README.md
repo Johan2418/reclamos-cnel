@@ -2,7 +2,7 @@
 
 Análisis y predicción de los reclamos registrados en las 11 unidades de negocio de CNEL EP (Ecuador), con 2,67 millones de registros públicos de julio de 2021 a septiembre de 2026.
 
-**Estado:** fase 2 de 4 terminada (análisis). Resultados en [docs/analisis.md](docs/analisis.md).
+**Estado:** fase 3 de 4 terminada (predicción). Resultados: [análisis](docs/analisis.md) y [predicción](docs/prediccion.md).
 
 ## Preguntas
 
@@ -10,7 +10,7 @@ Análisis y predicción de los reclamos registrados en las 11 unidades de negoci
 2. ¿En qué meses suben los reclamos?
 3. ¿Qué tipo de falla domina en cada zona?
 
-Después, un modelo predecirá los reclamos por zona y mes.
+Además, un modelo predice los reclamos por zona y mes. En 2025 tuvo menos error que repetir el mes anterior (10,5 % frente a 12,0 %), pero la diferencia no es concluyente.
 
 ## Cómo reproducirlo
 
@@ -27,6 +27,7 @@ python src/limpiar.py
 copy .env.example .env
 python src/cargar.py
 python src/graficos.py
+python src/modelo.py
 ```
 
 Antes de ejecutar `src/cargar.py`, crea en pgAdmin una base vacía llamada `reclamos_cnel` y escribe tu contraseña de PostgreSQL en `.env`.
