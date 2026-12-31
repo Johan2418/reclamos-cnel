@@ -3,5 +3,5 @@ psycopg[binary]>=3.2
 python-dotenv>=1.0
 matplotlib>=3.9
 scikit-learn>=1.5
-streamlit>=1.50
+streamlit>=1.66
 openpyxl>=3.1

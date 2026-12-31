@@ -10,6 +10,7 @@ Uso:
 No necesita instalar nada. Si se corta, vuelve a ejecutarlo: los archivos
 que ya están completos no se descargan otra vez.
 """
+import http.client
 import json
 import os
 import re
@@ -27,6 +28,9 @@ CONJUNTOS = {
 }
 if "--infraestructura" in sys.argv:
     CONJUNTOS["infraestructura"] = "infraestructura-electrica"
+
+# Un corte a mitad de la respuesta lanza HTTPException, que no es un OSError.
+ERRORES_RED = (OSError, http.client.HTTPException)
 
 
 def abrir(url):
@@ -52,7 +56,7 @@ def descargar(url, ruta):
                 raise OSError("la descarga llegó incompleta")
             os.replace(parcial, ruta)
             return total
-        except OSError as e:
+        except ERRORES_RED as e:
             if intento == 3:
                 raise
             print(f"    reintento {intento}: {e}")
@@ -66,7 +70,7 @@ def main():
         try:
             with abrir(f"{PORTAL}/api/3/action/package_show?id={conjunto}") as r:
                 recursos = json.load(r)["result"]["resources"]
-        except (OSError, ValueError, KeyError) as e:
+        except (*ERRORES_RED, ValueError, KeyError) as e:
             print(f"  No se pudo consultar el portal: {e}")
             fallos.append(conjunto)
             continue
@@ -96,7 +100,7 @@ def main():
                 n = descargar(rec["url"], ruta)
                 nuevos, peso = nuevos + 1, peso + n
                 print(f"  {nombre}  ({n / 1e6:.1f} MB)")
-            except OSError as e:
+            except ERRORES_RED as e:
                 fallos.append(nombre)
                 print(f"  FALLÓ {nombre}: {e}")
     print(f"\nDescargados: {nuevos} ({peso / 1e6:.0f} MB) | "

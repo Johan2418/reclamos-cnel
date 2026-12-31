@@ -127,6 +127,8 @@ MESES_ESPECIALES = {
     "2025-12": ("sospechoso", "Baja brusca sin explicación en los metadatos (creado el 20-ene-2026)."),
     "2026-09": ("parcial", "El archivo se creó el 7-sep-2026, al inicio del mes."),
 }
+# Último mes cuya calidad se revisó a mano. limpiar.py se detiene si llegan meses posteriores.
+REVISADO_HASTA = "2026-09"
 # Problemas que afectan solo a una unidad: (unidad, desde, hasta, motivo).
 UNIDADES_INCOMPLETAS = [
     ("BOL", "2021-07", "2024-06", "Casi sin reclamos registrados; el registro es regular desde 2024-07."),

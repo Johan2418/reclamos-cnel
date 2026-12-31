@@ -75,5 +75,14 @@ def leer_filas(ruta):
         yield [str(c).strip() for c in fila]
 
 
+def periodo_del_nombre(ruta):
+    """Año y mes del final del nombre: '..._2025ene.csv' da ('2025', 'ene').
+
+    Solo mira lo que sigue al último guion bajo: el prefijo que agrega
+    descargar_datos.py a los nombres repetidos puede contener algo como '2031'.
+    """
+    return re.match(r"(20\d{2})([a-z]*)", Path(ruta).name.lower().rsplit("_", 1)[-1]).groups()
+
+
 def anio_de(ruta):
-    return int(re.search(r"20\d{2}", Path(ruta).name)[0])
+    return int(periodo_del_nombre(ruta)[0])

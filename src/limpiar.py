@@ -11,8 +11,8 @@ from pathlib import Path
 import pandas as pd
 
 from catalogos import (ALIAS_UNIDAD, CAMBIO_SISTEMA, CLASIFICACIONES, ESTADOS,
-                       MESES_ESPECIALES, TIPOS, UNIDADES, UNIDADES_INCOMPLETAS)
-from lectura import anio_de, leer_filas, leer_mes, normalizar
+                       MESES_ESPECIALES, REVISADO_HASTA, TIPOS, UNIDADES, UNIDADES_INCOMPLETAS)
+from lectura import anio_de, leer_filas, leer_mes, normalizar, periodo_del_nombre
 
 RAIZ = Path(__file__).resolve().parent.parent
 ORIGEN, SALIDA = RAIZ / "datos" / "originales", RAIZ / "datos" / "procesados"
@@ -20,6 +20,9 @@ COLUMNAS = ["id_tramite", "unidad", "mes", "estado", "tipo", "clasificacion"]
 
 
 def archivos(carpeta):
+    excel = [p.name for p in (ORIGEN / carpeta).glob("*") if p.suffix.lower() == ".xlsx"]
+    if excel:
+        sys.exit(f"Hay datos en Excel que no se leerían: {excel}. Guárdalos como .csv (separado por ;) u .ods")
     lista = sorted(p for p in (ORIGEN / carpeta).glob("*") if p.suffix.lower() in (".csv", ".ods"))
     if not lista:
         sys.exit(f"No hay archivos en {ORIGEN / carpeta}. Ejecuta antes descargar_datos.py")
@@ -147,11 +150,13 @@ def limpiar_clientes(meses, notas):
 
 
 def _mes_del_nombre(ruta):
-    cola = re.search(r"20\d{2}([a-z]+)", ruta.name.lower())[1]
-    return int(leer_mes(cola, 2000)[-2:])
+    return int(leer_mes(periodo_del_nombre(ruta)[1], 2000)[-2:])
 
 
 def tabla_meses(r):
+    if r["mes"].max() > REVISADO_HASTA:
+        sys.exit(f"Hay meses posteriores a {REVISADO_HASTA} sin revisar. Comprueba que estén completos, anota los "
+                 "que no en MESES_ESPECIALES y actualiza REVISADO_HASTA en catalogos.py")
     rango = pd.period_range(r["mes"].min(), r["mes"].max(), freq="M").astype(str)
     presentes = set(r["mes"])
     filas = []
