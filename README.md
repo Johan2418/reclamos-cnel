@@ -2,7 +2,7 @@
 
 Análisis y predicción de los reclamos registrados en las 11 unidades de negocio de CNEL EP (Ecuador), con 2,67 millones de registros públicos de julio de 2021 a septiembre de 2026.
 
-**Estado:** fase 3 de 4 terminada (predicción). Resultados: [análisis](docs/analisis.md) y [predicción](docs/prediccion.md).
+**Estado:** fase 4 de 4 en curso; la aplicación de Streamlit está terminada. Resultados: [análisis](docs/analisis.md) y [predicción](docs/prediccion.md).
 
 ## Preguntas
 
@@ -32,6 +32,14 @@ python src/modelo.py
 
 Antes de ejecutar `src/cargar.py`, crea en pgAdmin una base vacía llamada `reclamos_cnel` y escribe tu contraseña de PostgreSQL en `.env`.
 
+## Aplicación
+
+Funciona con los CSV incluidos, sin PostgreSQL:
+
+```
+streamlit run app.py
+```
+
 ## Datos
 
 Fuente: [Datos Abiertos Ecuador](https://www.datosabiertos.gob.ec/organization/cnel-ep), CNEL EP, licencia CC BY 4.0. Los datos originales fueron limpiados y agrupados para este proyecto.
@@ -42,6 +50,7 @@ Fuente: [Datos Abiertos Ecuador](https://www.datosabiertos.gob.ec/organization/c
 | `clientes.csv` | Clientes por mes y unidad |
 | `meses.csv`, `unidades_incompletas.csv` | Calidad de cada mes y de cada unidad |
 | `unidades.csv`, `clasificaciones.csv` | Catálogos |
+| `predicciones_2025.csv`, `evaluacion.csv`, `intervalos.csv` | Resultados del modelo |
 | `reclamos.csv.gz` | Un registro por trámite (no se sube a GitHub) |
 
 ## Decisiones de limpieza

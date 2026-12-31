@@ -149,7 +149,9 @@ def grafico(t):
 
 def informar(titulo, t):
     print(f"\n== {titulo}: {len(t)} filas, {t.mes.nunique()} meses ({t.mes.min()} a {t.mes.max()})")
-    print(errores(t, ["modelo", *REFERENCIAS]).round(1).to_string())
+    e = errores(t, ["modelo", *REFERENCIAS])
+    print(e.round(1).to_string())
+    return e.error_pct
 
 
 def main():
@@ -166,9 +168,12 @@ def main():
 
     x["modelo"] = predecir(x, elegido, PRUEBA)
     t = comparables(x, PRUEBA)
-    informar("Prueba con 2025", t)
+    evaluacion = {"Elección (abr-nov 2024)": tabla.error_pct.rename({elegido: "modelo"})[["modelo", *REFERENCIAS]],
+                  "Prueba (feb-nov 2025)": informar("Prueba con 2025", t)}
+    intervalos = []
     for ref in REFERENCIAS:
         m, a, b = intervalo(t, ref)
+        intervalos.append({"referencia": ref, "mejora": m, "desde": a, "hasta": b})
         print(f"Mejora frente a {ref}: {m:.1f} % (intervalo del 95 %: {a:.1f} a {b:.1f})")
     err = t.assign(**{c: (t[c] - t.reclamos).abs() for c in ["modelo", *REFERENCIAS]})
     for clave in ("nombre", "mes"):
@@ -176,9 +181,14 @@ def main():
         print("\n" + (100 * s[["modelo", *REFERENCIAS]].div(s.reclamos, axis=0)).round(1).to_string())
 
     x["modelo"] = predecir(x, elegido, SISTEMA_NUEVO)
-    informar("Sistema nuevo de 2026 (aparte)", comparables(x, SISTEMA_NUEVO))
+    evaluacion["Sistema nuevo (may-ago 2026)"] = informar(
+        "Sistema nuevo de 2026 (aparte)", comparables(x, SISTEMA_NUEVO))
 
-    salida = RAIZ / "datos" / "procesados" / "predicciones_2025.csv"
+    # Estos tres archivos alimentan la aplicación (app.py).
+    procesados = RAIZ / "datos" / "procesados"
+    pd.DataFrame(evaluacion).T.rename_axis("periodo").round(6).to_csv(procesados / "evaluacion.csv")
+    pd.DataFrame(intervalos).round(6).to_csv(procesados / "intervalos.csv", index=False)
+    salida = procesados / "predicciones_2025.csv"
     columnas = ["reclamos", "modelo", *REFERENCIAS]
     t[["mes", "unidad", "nombre"]].join(t[columnas].round(1)).to_csv(salida, index=False)
     grafico(t)
