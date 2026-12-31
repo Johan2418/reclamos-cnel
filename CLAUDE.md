@@ -5,13 +5,15 @@ Proyecto de portafolio para LinkedIn de un estudiante universitario de 7mo semes
 ## Estado
 
 - Fase 0 (datos) y fase 1 (limpieza y PostgreSQL): terminadas.
-- Fase 2 (análisis): siguiente. Partir de `sql/03_consultas.sql`.
-- Fase 3 (predicción) y fase 4 (Streamlit, Power BI, README final y guion de video): pendientes.
+- Fase 2 (análisis): terminada. Resultados en `docs/analisis.md`, consultas en `sql/04_analisis.sql`.
+- Fase 3 (predicción): en curso.
+- Fase 4 (Streamlit, Power BI, README final y guion de video): pendiente.
 
 ## Comandos
 
 - `python src/limpiar.py` regenera `datos/procesados` y `docs/informe_calidad.md`.
 - `python src/cargar.py` recrea el esquema `cnel` en PostgreSQL (lee `.env`).
+- `python src/graficos.py --tablas` ejecuta el análisis y regenera los gráficos.
 
 ## Lo que hay que saber de los datos
 

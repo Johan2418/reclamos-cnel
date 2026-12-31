@@ -2,7 +2,7 @@
 
 Análisis y predicción de los reclamos registrados en las 11 unidades de negocio de CNEL EP (Ecuador), con 2,67 millones de registros públicos de julio de 2021 a septiembre de 2026.
 
-**Estado:** fase 1 de 4 terminada (limpieza y base de datos).
+**Estado:** fase 2 de 4 terminada (análisis). Resultados en [docs/analisis.md](docs/analisis.md).
 
 ## Preguntas
 
@@ -26,9 +26,10 @@ python src/limpiar.py
 
 copy .env.example .env
 python src/cargar.py
+python src/graficos.py
 ```
 
-Antes del último paso, crea en pgAdmin una base vacía llamada `reclamos_cnel` y escribe tu contraseña de PostgreSQL en `.env`.
+Antes de ejecutar `src/cargar.py`, crea en pgAdmin una base vacía llamada `reclamos_cnel` y escribe tu contraseña de PostgreSQL en `.env`.
 
 ## Datos
 
