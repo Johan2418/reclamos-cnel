@@ -1,0 +1,10 @@
+{
+  "name": "Reclamos CNEL EP",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#a6a6a6", "#6a4ce2", "#008a17"],
+  "background": "#ffffff",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "minimum": "#257de0",
+  "center": "#efefef",
+  "maximum": "#dc3c3d"
+}

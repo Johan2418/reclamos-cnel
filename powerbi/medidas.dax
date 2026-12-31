@@ -1,0 +1,80 @@
+// Pega todo en la vista de consultas DAX de Power BI Desktop y ejecútalo.
+// Las medidas quedan en la tabla Mensual. El resultado debe coincidir con la guía.
+DEFINE
+    // --- Zonas ---
+    MEASURE Mensual[Total reclamos] = SUM ( Mensual[reclamos] )
+
+    // Suma las zonas dentro de cada mes y promedia entre los meses.
+    MEASURE Mensual[Clientes promedio] =
+        AVERAGEX ( VALUES ( Meses[mes] ), CALCULATE ( SUM ( Mensual[clientes] ) ) )
+
+    MEASURE Mensual[Por mil clientes] =
+        DIVIDE ( 1000 * [Total reclamos], [Clientes promedio] )
+
+    // Santa Elena con los clientes de diciembre de 2023; las demás zonas no cambian.
+    MEASURE Mensual[Por mil ajustado] =
+        DIVIDE (
+            1000 * [Total reclamos],
+            SUMX (
+                VALUES ( Zonas[unidad] ),
+                [Clientes promedio] * CALCULATE ( MAX ( Zonas[factor_clientes] ) )
+            )
+        )
+
+    // --- Meses ---
+    MEASURE Mensual[Tasa mensual] =
+        DIVIDE ( 1000 * SUM ( Mensual[reclamos] ), SUM ( Mensual[clientes] ) )
+
+    // Cada mes frente al promedio de enero a noviembre de su propio año.
+    MEASURE Mensual[Diferencia con su año] =
+        VAR Promedio =
+            CALCULATE (
+                AVERAGEX ( VALUES ( Meses[mes] ), [Tasa mensual] ),
+                REMOVEFILTERS ( Meses ),
+                VALUES ( Meses[anio] ),
+                Meses[en_estacionalidad] = "Sí"
+            )
+        VAR Tasa = [Tasa mensual]
+        RETURN
+            IF ( NOT ISBLANK ( Tasa ), DIVIDE ( Tasa, Promedio ) - 1 )
+
+    // --- Tipos de reclamo ---
+    MEASURE Mensual[Reclamos por tipo] = SUM ( Tipos[reclamos] )
+
+    MEASURE Mensual[Peso] =
+        DIVIDE ( [Reclamos por tipo], CALCULATE ( [Reclamos por tipo], REMOVEFILTERS ( Familias ) ) )
+
+    // Promedio simple de las 11 zonas.
+    MEASURE Mensual[Peso promedio] = AVERAGEX ( ALL ( Zonas ), COALESCE ( [Peso], 0 ) )
+
+    MEASURE Mensual[Diferencia en puntos] = 100 * ( [Peso] - [Peso promedio] )
+
+    // --- Predicción ---
+    MEASURE Mensual[Error modelo] =
+        DIVIDE (
+            SUMX ( Predicciones, ABS ( Predicciones[modelo] - Predicciones[reclamos] ) ),
+            SUM ( Predicciones[reclamos] )
+        )
+
+    MEASURE Mensual[Error mes anterior] =
+        DIVIDE (
+            SUMX ( Predicciones, ABS ( Predicciones[mes_anterior] - Predicciones[reclamos] ) ),
+            SUM ( Predicciones[reclamos] )
+        )
+
+    MEASURE Mensual[Error mismo mes] =
+        DIVIDE (
+            SUMX ( Predicciones, ABS ( Predicciones[mismo_mes] - Predicciones[reclamos] ) ),
+            SUM ( Predicciones[reclamos] )
+        )
+
+// Tabla de control: compárala con la de la guía.
+EVALUATE
+SUMMARIZECOLUMNS (
+    Zonas[nombre],
+    TREATAS ( { "Sí" }, Meses[en_2025] ),
+    "Reclamos", [Total reclamos],
+    "Por mil", [Por mil clientes],
+    "Por mil ajustado", [Por mil ajustado]
+)
+ORDER BY [Por mil] DESC

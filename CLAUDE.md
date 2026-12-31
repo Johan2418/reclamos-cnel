@@ -7,7 +7,7 @@ Proyecto de portafolio para LinkedIn de un estudiante universitario de 7mo semes
 - Fase 0 (datos) y fase 1 (limpieza y PostgreSQL): terminadas.
 - Fase 2 (análisis): terminada. Resultados en `docs/analisis.md`, consultas en `sql/04_analisis.sql`.
 - Fase 3 (predicción): terminada. Resultados en `docs/prediccion.md`. El modelo no gana de forma concluyente; 2025 ya se usó como prueba, no reajustar con él.
-- Fase 4 (Streamlit, Power BI, README final y guion de video): en curso. Streamlit terminado (`app.py`, lee los CSV mediante `src/datos.py`).
+- Fase 4 (Streamlit, Power BI, README final y guion de video): en curso. Streamlit terminado (`app.py`, lee los CSV mediante `src/datos.py`). Power BI terminado (`powerbi/reclamos_cnel.pbix`).
 
 ## Comandos
 
@@ -16,6 +16,7 @@ Proyecto de portafolio para LinkedIn de un estudiante universitario de 7mo semes
 - `python src/graficos.py --tablas` ejecuta el análisis y regenera los gráficos.
 - `python src/modelo.py` elige, evalúa y guarda las predicciones de 2025.
 - `streamlit run app.py` abre la aplicación.
+- `python src/exportar_powerbi.py` regenera el Excel del tablero.
 
 ## Lo que hay que saber de los datos
 

@@ -40,6 +40,10 @@ Funciona con los CSV incluidos, sin PostgreSQL:
 streamlit run app.py
 ```
 
+## Power BI
+
+El tablero es `powerbi/reclamos_cnel.pbix`. La [guía](powerbi/guia.md) explica cómo está construido.
+
 ## Datos
 
 Fuente: [Datos Abiertos Ecuador](https://www.datosabiertos.gob.ec/organization/cnel-ep), CNEL EP, licencia CC BY 4.0. Los datos originales fueron limpiados y agrupados para este proyecto.
